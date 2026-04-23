@@ -64,37 +64,35 @@ const HomeScreen = () => {
 
   return (
     <ScrollView style={styles.container} contentContainerStyle={{paddingBottom: 32}}>
-      <HomeHeader userName={data?.userName} />
-      <View style={styles.quickActions}>
-        {data?.quickActions?.map((item: any) => (
-          <View key={item.title} style={styles.quickCard}>
-            <Text style={styles.quickTitle}>{item.title}</Text>
-          </View>
-        ))}
-      </View>
-      <View style={styles.searchRow}>
-        <TextInput placeholder="Search products" style={styles.searchInput} />
-        <View style={styles.searchIcons}>
-          <View style={styles.iconBubble} />
-          <View style={styles.iconBubble} />
-          <View style={styles.iconBubble} />
+      <View style={styles.topBar}>
+        <Text style={styles.brand}>Demo App</Text>
+        <View style={styles.locationPill}>
+          <Text style={styles.locationText}>Deliver to {data?.userName || 'You'}</Text>
         </View>
       </View>
-      <View style={styles.deliveryPill}>
-        <Text style={styles.deliveryText}>{data?.deliveryText}</Text>
+      <View style={styles.searchBar}>
+        <TextInput placeholder="Search Amazon-like products" style={styles.searchInput} />
+        <TouchableOpacity style={styles.searchButton}>
+          <Text style={styles.searchButtonText}>🔍</Text>
+        </TouchableOpacity>
       </View>
-      <View style={styles.heroRow}>
-        {data?.heroCards?.map((card: any) => (
-          <View key={card.title} style={styles.heroCard}>
-            <Text style={styles.heroTitle}>{card.title}</Text>
-            <Text style={styles.heroSubtitle}>{card.subtitle}</Text>
-            <Image source={{uri: card.imageUrl}} style={styles.heroImage} />
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoryRow}>
+        {data?.quickActions?.map((item: any) => (
+          <View key={item.title} style={styles.categoryChip}>
+            <Text style={styles.categoryText}>{item.title}</Text>
           </View>
         ))}
+      </ScrollView>
+      <View style={styles.heroBanner}>
+        <Text style={styles.heroHeadline}>Up to 60% off | Deals for you</Text>
+        <Image source={{uri: data?.heroCards?.[0]?.imageUrl}} style={styles.heroImage} />
       </View>
       {data?.sections?.map((section: HomeSection) => (
         <View key={section.title} style={styles.section}>
-          <Text style={styles.sectionTitle}>{section.title}</Text>
+          <View style={styles.sectionHeader}>
+            <Text style={styles.sectionTitle}>{section.title}</Text>
+            <Text style={styles.sectionLink}>See all</Text>
+          </View>
           {section.type === 'PRODUCT_ROW' && (
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
               {section.products?.map(product => (
@@ -131,38 +129,40 @@ const HomeScreen = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, backgroundColor: '#f7f7fb', padding: 20},
+  container: {flex: 1, backgroundColor: '#f2f2f2', padding: 16},
   center: {flex: 1, justifyContent: 'center', alignItems: 'center'},
   loadingText: {marginTop: 12, color: '#666'},
   error: {color: '#c92a2a', marginBottom: 12},
   retry: {backgroundColor: '#6f5ef7', padding: 12, borderRadius: 12},
   retryText: {color: '#fff', fontWeight: '600'},
-  quickActions: {flexDirection: 'row', gap: 12, marginBottom: 16},
-  quickCard: {backgroundColor: '#fff', padding: 12, borderRadius: 12, flex: 1},
-  quickTitle: {fontWeight: '600'},
-  searchRow: {flexDirection: 'row', alignItems: 'center', marginBottom: 12},
-  searchInput: {flex: 1, backgroundColor: '#fff', padding: 12, borderRadius: 12, marginRight: 12},
-  searchIcons: {flexDirection: 'row', gap: 8},
-  iconBubble: {width: 28, height: 28, borderRadius: 14, backgroundColor: '#e0ddff'},
-  deliveryPill: {alignSelf: 'flex-start', backgroundColor: '#e8ffe6', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, marginBottom: 16},
-  deliveryText: {color: '#1f8a70', fontWeight: '600'},
-  heroRow: {flexDirection: 'row', gap: 12, marginBottom: 16},
-  heroCard: {flex: 1, backgroundColor: '#fff', borderRadius: 16, padding: 12},
-  heroTitle: {fontWeight: '700'},
-  heroSubtitle: {color: '#666', marginBottom: 8},
-  heroImage: {width: '100%', height: 80, borderRadius: 12},
+  topBar: {marginBottom: 12},
+  brand: {fontSize: 20, fontWeight: '800', color: '#111', marginBottom: 6},
+  locationPill: {alignSelf: 'flex-start', backgroundColor: '#fff', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 16},
+  locationText: {fontSize: 12, color: '#555'},
+  searchBar: {flexDirection: 'row', backgroundColor: '#fff', borderRadius: 12, padding: 6, alignItems: 'center', marginBottom: 12},
+  searchInput: {flex: 1, paddingHorizontal: 10, paddingVertical: 6},
+  searchButton: {backgroundColor: '#ff9900', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 10},
+  searchButtonText: {fontWeight: '700'},
+  categoryRow: {marginBottom: 16},
+  categoryChip: {backgroundColor: '#fff', paddingHorizontal: 12, paddingVertical: 8, borderRadius: 14, marginRight: 10},
+  categoryText: {fontSize: 12, fontWeight: '600'},
+  heroBanner: {backgroundColor: '#fff', borderRadius: 16, padding: 12, marginBottom: 16},
+  heroHeadline: {fontWeight: '700', marginBottom: 8},
+  heroImage: {width: '100%', height: 140, borderRadius: 12, backgroundColor: '#eee'},
   section: {marginBottom: 20},
-  sectionTitle: {fontSize: 18, fontWeight: '700', marginBottom: 12},
-  productCard: {width: 140, backgroundColor: '#fff', borderRadius: 12, padding: 10, marginRight: 12},
-  productImage: {width: '100%', height: 80, borderRadius: 10, marginBottom: 6},
+  sectionHeader: {flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12},
+  sectionTitle: {fontSize: 18, fontWeight: '700'},
+  sectionLink: {fontSize: 12, color: '#007185', fontWeight: '600'},
+  productCard: {width: 150, backgroundColor: '#fff', borderRadius: 12, padding: 10, marginRight: 12},
+  productImage: {width: '100%', height: 90, borderRadius: 10, marginBottom: 6},
   productTitle: {fontSize: 12, fontWeight: '600'},
   productPrice: {marginTop: 4, fontWeight: '700'},
   dealGrid: {flexDirection: 'row', flexWrap: 'wrap', gap: 12},
   dealCard: {width: '47%', backgroundColor: '#fff', borderRadius: 12, padding: 10},
-  dealImage: {width: '100%', height: 80, borderRadius: 10, marginBottom: 6},
+  dealImage: {width: '100%', height: 90, borderRadius: 10, marginBottom: 6},
   dealTag: {fontWeight: '600'},
   dealPct: {color: '#d9480f', fontWeight: '700'},
-  bannerImage: {width: 240, height: 120, borderRadius: 16, marginRight: 12}
+  bannerImage: {width: 260, height: 130, borderRadius: 16, marginRight: 12}
 });
 
 export default HomeScreen;

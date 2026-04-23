@@ -1,12 +1,21 @@
 {
   "expo": {
     "name": "Demo App",
-    "slug": "demo-app",
+    "slug": "ExpoTriApp",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "expotriapp",
     "userInterfaceStyle": "automatic",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/72acfc4e-c1a9-4839-abcb-773d69db5615",
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    },
     "newArchEnabled": true,
     "splash": {
       "image": "./assets/images/splash-icon.png",
@@ -41,6 +50,7 @@
       "eas": {
         "projectId": "72acfc4e-c1a9-4839-abcb-773d69db5615"
       }
-    }
+    },
+    "owner": "baburaj8095"
   }
 }
